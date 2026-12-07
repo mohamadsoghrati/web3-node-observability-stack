@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+prometheus_data/
+grafana_data/
+
+.env
+prometheus_data/
+grafana_data/

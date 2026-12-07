@@ -1,0 +1,29 @@
+groups:
+  - name: web3_node_alerts
+    rules:
+      - alert: NodeExporterDown
+        expr: up{job="node_system_metrics"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node Exporter down on {{ $labels.instance }}"
+          description: "System metrics endpoint is unreachable for more than 1 minute."
+
+      - alert: HighDiskUsageWarning
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 < 15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk space below 15% on {{ $labels.instance }}"
+          description: "Blockchain state growth may halt node sync soon. Expand storage or prune state."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Memory usage above 90% on {{ $labels.instance }}"
+          description: "High risk of OOM Killer terminating the blockchain client process."
