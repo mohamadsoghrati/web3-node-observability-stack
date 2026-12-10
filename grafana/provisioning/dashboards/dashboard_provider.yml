@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: 'Web3 Bots & Node'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards
