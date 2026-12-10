@@ -11,5 +11,5 @@ route:
 receivers:
   - name: 'telegram-notifications'
     webhook_configs:
-      - url: 'http://127.0.0.1:8080/alert'
+      - url: 'http://telegram-bridge:8080/alert'
         send_resolved: true
