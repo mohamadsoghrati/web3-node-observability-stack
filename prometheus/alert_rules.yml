@@ -27,3 +27,12 @@ groups:
         annotations:
           summary: "Memory usage above 90% on {{ $labels.instance }}"
           description: "High risk of OOM Killer terminating the blockchain client process."
+
+      - alert: BotSystemdServiceDown
+        expr: node_systemd_unit_state{state="active", name=~"(auto-content-bot|btc_zec_smc|memebot|tradebot|tradingbot|unified-signal-bot|vp_bot|wstunnel)\\.service"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Bot Service Down: {{ $labels.name }}"
+          description: "Service {{ $labels.name }} on {{ $labels.instance }} has been inactive/down for more than 30 seconds."
